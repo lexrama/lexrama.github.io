@@ -1,0 +1,175 @@
+[
+  {
+    "collection": "digital",
+    "file": "portfolio_1.jpg",
+    "caption": "astoria, queens, nyc",
+    "width": 1333,
+    "height": 2000
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_2.jpg",
+    "caption": "astoria, queens, nyc",
+    "width": 1333,
+    "height": 2000
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_3.jpg",
+    "caption": "metropolitan museum of art, nyc",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_14.jpg",
+    "caption": "greenwich, ct",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_15.jpg",
+    "caption": "central park, nyc",
+    "width": 1333,
+    "height": 2000
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_16.jpg",
+    "caption": "central park, nyc",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_4.jpg",
+    "caption": "orlando, fl",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_5.jpg",
+    "caption": "amherst, ma",
+    "width": 1333,
+    "height": 2000
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_6.jpg",
+    "caption": "amherst, ma",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_7.jpg",
+    "caption": "stanford, ca",
+    "width": 1333,
+    "height": 2000
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_8.jpg",
+    "caption": "stanford, ca",
+    "width": 1333,
+    "height": 2000
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_9.jpg",
+    "caption": "stanford, ca",
+    "width": 1333,
+    "height": 2000
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_10.jpg",
+    "caption": "warwick, ny",
+    "cover": true,
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_11.jpg",
+    "caption": "stanford, ca",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "collection": "digital",
+    "file": "portfolio_12.jpg",
+    "caption": "stanford, ca",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "collection": "film",
+    "file": "2.jpeg",
+    "caption": "central park, nyc",
+    "cover": true,
+    "width": 2000,
+    "height": 1326
+  },
+  {
+    "collection": "film",
+    "file": "3.jpeg",
+    "caption": "williamsburg, nyc",
+    "featured": true,
+    "width": 2000,
+    "height": 1326
+  },
+  {
+    "collection": "film",
+    "file": "4.png",
+    "caption": "valletta, malta",
+    "featured": true,
+    "width": 2000,
+    "height": 1326
+  },
+  {
+    "collection": "film",
+    "file": "5.png",
+    "caption": "marsaxlokk, malta",
+    "width": 2000,
+    "height": 1326
+  },
+  {
+    "collection": "film",
+    "file": "6.png",
+    "caption": "marsaxlokk, malta",
+    "width": 2000,
+    "height": 1326
+  },
+  {
+    "collection": "film",
+    "file": "7.jpeg",
+    "caption": "williamsburg, nyc",
+    "width": 2000,
+    "height": 1326
+  },
+  {
+    "collection": "film",
+    "file": "8.png",
+    "caption": "harrison, nj",
+    "width": 2000,
+    "height": 1326
+  },
+  {
+    "collection": "film",
+    "file": "9.jpeg",
+    "caption": "manhattan, nyc",
+    "featured": true,
+    "width": 2000,
+    "height": 1326
+  },
+  {
+    "collection": "film",
+    "file": "10.jpeg",
+    "caption": "williamsburg, nyc",
+    "width": 2000,
+    "height": 1326
+  }
+]

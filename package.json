@@ -20,6 +20,7 @@
     "yet-another-react-lightbox": "^3.28.0"
   },
   "scripts": {
+    "photos": "node scripts/photos.mjs",
     "predeploy": "npm run build",
     "deploy": "echo \"lexrama.com\" > ./build/CNAME && gh-pages -d build",
     "start": "export SET NODE_OPTIONS=--openssl-legacy-provider && react-scripts start",

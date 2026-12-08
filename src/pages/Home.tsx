@@ -2,12 +2,7 @@ import { Link } from "react-router-dom";
 import ProfilePicture from "../assets/profile.png";
 import { Contact } from "./Contact";
 import { Experience, SectionHeading } from "./Experience";
-
-const SELECTED_PHOTOS = [
-  { src: "../images/photography/film/3.jpeg", caption: "williamsburg, nyc" },
-  { src: "../images/photography/film/4.png", caption: "valletta, malta" },
-  { src: "../images/photography/film/9.jpeg", caption: "manhattan, nyc" },
-];
+import { featuredPhotos } from "../data/photos";
 
 export const Home = (): JSX.Element => (
   <main className="max-w-3xl mx-auto px-6 pb-24">
@@ -55,15 +50,16 @@ export const Home = (): JSX.Element => (
           some <Link to="/photos">photographs</Link>
         </SectionHeading>
         <div className="grid grid-cols-3 gap-3">
-          {SELECTED_PHOTOS.map(({ src, caption }) => (
-            <figure key={src} className="m-0">
+          {featuredPhotos.map(({ thumb, alt }) => (
+            <figure key={thumb.src} className="m-0">
               <img
-                src={src}
-                alt={caption}
+                src={thumb.src}
+                alt={alt}
+                loading="lazy"
                 className="w-full aspect-[3/2] object-cover block"
               />
               <figcaption className="mt-1.5 text-sm italic text-muted">
-                {caption}
+                {alt}
               </figcaption>
             </figure>
           ))}

@@ -25,6 +25,14 @@
     line-height: 1.55;
   }
 
+  html {
+    scrollbar-width: none;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
   ::selection {
     @apply bg-ink text-paper;
   }
