@@ -1,98 +1,61 @@
-import ProfilePicture from "../assets/profile.jpg";
+import { Link } from "react-router-dom";
+import ProfilePicture from "../assets/profile.png";
 import { Contact } from "./Contact";
-import { Experience } from "./Experience";
-import { FadeIn } from "../Effects";
-import { motion } from "framer-motion";
-import { FiArrowDown } from "react-icons/fi";
+import { Experience, SectionHeading } from "./Experience";
 
-export const Home = (): JSX.Element => {
-  return (
-    <div className="flex flex-col w-full">
-      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-violet-500/[0.06] dark:bg-violet-500/[0.04] blur-[120px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-rose-500/[0.06] dark:bg-rose-500/[0.04] blur-[120px]" />
+const SELECTED_PHOTOS = [
+  { src: "../images/photography/film/3.jpeg", caption: "williamsburg, nyc" },
+  { src: "../images/photography/film/4.png", caption: "valletta, malta" },
+  { src: "../images/photography/film/9.jpeg", caption: "manhattan, nyc" },
+];
+
+export const Home = (): JSX.Element => (
+  <main className="max-w-3xl mx-auto px-6 pb-24">
+    <section className="pt-12 pb-20 grid sm:grid-cols-[1fr_11rem] gap-10 items-start">
+      <div className="text-xl leading-relaxed">
+        <p className="m-0">
+          i'm alexa. i'm a software engineer at Edison Scientific, building the
+          AI platform for scientific R&amp;D. before that: Bubble, Storyboarder,
+          Block Party, Apple.
+        </p>
+        <p className="m-0 mt-5">
+          i studied{" "}
+          <a href="https://symsys.stanford.edu/" target="_blank" rel="noreferrer">
+            symbolic systems
+          </a>{" "}
+          at Stanford, and i take <Link to="/photos">photographs</Link> on
+          film and digital.
+        </p>
       </div>
+      <img
+        className="w-40 sm:w-full aspect-[4/5] object-cover"
+        src={ProfilePicture}
+        alt="Alexa Ramachandran"
+      />
+    </section>
 
-      <section className="min-h-[calc(100vh-4rem)] flex items-center relative">
-        <div className="max-w-6xl mx-auto px-6 w-full">
-          <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
-            <div className="flex-1 text-center md:text-left">
-              <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.1] m-0">
-                Hi, I'm Alexa.
-              </h1>
-              <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 mt-6 leading-relaxed max-w-xl mx-auto md:mx-0">
-                Creating technology with a focus on augmenting human potential.
-                Stanford{" "}
-                <a
-                  href="https://symsys.stanford.edu/"
-                  rel="noreferrer"
-                  target="_blank"
-                  className="text-violet-600 dark:text-violet-400 hover:underline"
-                >
-                  Symbolic Systems
-                </a>{" "}
-                grad in Human-Centered AI.
-              </p>
-              <div className="flex gap-3 mt-8 justify-center md:justify-start flex-wrap">
-                <a
-                  href="https://linkedin.com/in/lex-rama"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-5 py-2.5 text-sm font-medium rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors no-underline outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-slate-950"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  href="https://github.com/lexrama"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-5 py-2.5 text-sm font-medium rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors no-underline outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-slate-950"
-                >
-                  GitHub
-                </a>
-                <a
-                  href="mailto:alexaramachandran@gmail.com"
-                  className="px-5 py-2.5 text-sm font-medium rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors no-underline outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-slate-950"
-                >
-                  Say Hello
-                </a>
-              </div>
-            </div>
+    <div className="flex flex-col gap-20">
+      <section id="experience">
+        <Experience />
+      </section>
 
-            <div className="relative group">
-              <img
-                className="relative h-[280px] sm:h-[320px] md:h-[380px] w-auto rounded-3xl object-cover shadow-2xl"
-                src={ProfilePicture}
-                alt="Alexa Ramachandran"
-              />
-            </div>
-          </div>
-
-          <motion.div
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <FiArrowDown className="text-slate-400 text-xl" />
-          </motion.div>
+      <section>
+        <SectionHeading>
+          some <Link to="/photos">photographs</Link>
+        </SectionHeading>
+        <div className="grid grid-cols-3 gap-3">
+          {SELECTED_PHOTOS.map(({ src, caption }) => (
+            <figure key={src} className="m-0">
+              <img src={src} alt={caption} className="w-full aspect-[3/2] object-cover block" />
+              <figcaption className="mt-1.5 text-sm italic text-muted">{caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-6 w-full pb-32">
-        <div className="flex flex-col gap-28">
-          <section id="experience">
-            <FadeIn>
-              <Experience />
-            </FadeIn>
-          </section>
-
-          <section id="contact">
-            <FadeIn>
-              <Contact />
-            </FadeIn>
-          </section>
-        </div>
-      </div>
+      <section id="contact">
+        <Contact />
+      </section>
     </div>
-  );
-};
+  </main>
+);

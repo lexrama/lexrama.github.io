@@ -6,7 +6,6 @@ import Captions from "yet-another-react-lightbox/plugins/captions";
 import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/captions.css";
 import "react-photo-album/rows.css";
-import { FadeIn } from "../Effects";
 
 interface Photo {
   src: string;
@@ -137,11 +136,10 @@ const useImagePreloader = (photos: Photo[]) => {
   return allLoaded;
 };
 
-const Spinner = () => (
-  <div className="flex flex-col items-center justify-center py-20 px-5 gap-4">
-    <div className="w-10 h-10 border-[3px] border-slate-200 dark:border-slate-700 border-t-violet-500 rounded-full animate-spin" />
-    <p className="text-sm text-slate-500 m-0">Loading photos...</p>
-  </div>
+const Loading = () => (
+  <p className="max-w-6xl mx-auto px-6 py-20 font-mono text-sm text-muted m-0">
+    developing…
+  </p>
 );
 
 interface PhotoGalleryViewProps {
@@ -155,22 +153,19 @@ const PhotoGalleryView = ({ photos }: PhotoGalleryViewProps) => {
 
   return (
     <>
-      <div className="max-w-6xl mx-auto px-6 pt-8 pb-4">
-        <Link
-          to="/photos"
-          className="inline-flex items-center gap-1 text-sm text-violet-600 dark:text-violet-400 hover:underline no-underline"
-        >
-          ← Back to photography
+      <div className="max-w-6xl mx-auto px-6 pt-8 pb-6">
+        <Link to="/photos" className="font-mono text-sm">
+          ← photographs
         </Link>
       </div>
 
-      {!allLoaded && <Spinner />}
+      {!allLoaded && <Loading />}
       <div
         className={`max-w-6xl mx-auto px-6 pb-12 ${
           allLoaded
-            ? "animate-fadeIn"
+            ? ""
             : "fixed left-[-9999px] top-0 opacity-0 pointer-events-none"
-        } [&_img]:cursor-pointer [&_img]:transition-all [&_img]:duration-300 [&_img]:rounded-lg [&_img]:outline-none [&_img:hover]:scale-[1.03] [&_img:hover]:opacity-90 [&_img:hover]:shadow-lg [&_img:focus]:outline-none [&_img:active]:outline-none`}
+        } [&_img]:cursor-zoom-in`}
       >
         <RowsPhotoAlbum
           photos={photos}
@@ -200,9 +195,10 @@ const PhotoGalleryView = ({ photos }: PhotoGalleryViewProps) => {
             display: "flex",
             flexDirection: "column",
             justifyItems: "center",
-            fontSize: "1rem",
+            fontSize: "1.05rem",
             fontWeight: "normal",
-            fontFamily: "Inter, system-ui",
+            fontStyle: "italic",
+            fontFamily: "Newsreader, Georgia, serif",
           },
           captionsDescription: {
             textTransform: "lowercase",
@@ -217,79 +213,54 @@ export const DigitalPage = () => <PhotoGalleryView photos={digitalPhotos} />;
 
 export const FilmPage = () => <PhotoGalleryView photos={filmPhotos} />;
 
+const COLLECTIONS = [
+  {
+    to: "/photos/digital",
+    label: "digital",
+    cover: "../images/photography/digital/portfolio_10.jpg",
+    count: digitalPhotos.length,
+  },
+  {
+    to: "/photos/film",
+    label: "film",
+    cover: "../images/photography/film/2.jpeg",
+    count: filmPhotos.length,
+  },
+];
+
 export const Photography = () => (
-  <div className="max-w-6xl mx-auto px-6 py-12">
-    <FadeIn>
-      <div className="mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight m-0">
-          Photography
-        </h1>
-        <p className="text-slate-500 dark:text-slate-400 text-lg mt-3 m-0">
-          <a
-            href="https://www.flickr.com/gp/133825690@N04/o1V00164Tp"
-            className="text-violet-600 dark:text-violet-400 hover:underline no-underline"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Full portfolio on Flickr →
-          </a>
-        </p>
-      </div>
-    </FadeIn>
+  <main className="max-w-3xl mx-auto px-6 pt-12 pb-24">
+    <p className="m-0 mb-12 text-xl leading-relaxed">
+      photographs, mostly of new york. the full archive lives on{" "}
+      <a
+        href="https://www.flickr.com/gp/133825690@N04/o1V00164Tp"
+        target="_blank"
+        rel="noreferrer"
+      >
+        flickr
+      </a>
+      .
+    </p>
 
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <FadeIn delay={0.1}>
-        <Link
-          to="/photos/digital"
-          className="group relative overflow-hidden rounded-2xl aspect-[4/3] block no-underline"
-        >
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+      {COLLECTIONS.map(({ to, label, cover, count }) => (
+        <Link key={to} to={to} className="no-underline group">
           <img
-            src="../images/photography/digital/portfolio_10.jpg"
-            alt="Digital photography"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            src={cover}
+            alt={`${label} photography`}
+            className="w-full aspect-[4/3] object-cover block group-hover:opacity-90"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-          <div className="absolute bottom-0 left-0 p-8">
-            <h2 className="text-white text-3xl font-bold m-0">Digital</h2>
-            <p className="text-white/60 text-sm mt-1 m-0 group-hover:text-white/80 transition-colors">
-              Explore collection →
-            </p>
-          </div>
+          <p className="m-0 mt-2 flex items-baseline justify-between">
+            <span className="italic group-hover:text-accent">{label}</span>
+            <span className="font-mono text-xs text-muted">{count}</span>
+          </p>
         </Link>
-      </FadeIn>
-
-      <FadeIn delay={0.2}>
-        <Link
-          to="/photos/film"
-          className="group relative overflow-hidden rounded-2xl aspect-[4/3] block no-underline"
-        >
-          <img
-            src="../images/photography/film/2.jpeg"
-            alt="Film photography"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-          <div className="absolute bottom-0 left-0 p-8">
-            <h2 className="text-white text-3xl font-bold m-0">Film</h2>
-            <p className="text-white/60 text-sm mt-1 m-0 group-hover:text-white/80 transition-colors">
-              Explore collection →
-            </p>
-          </div>
-        </Link>
-      </FadeIn>
+      ))}
     </div>
 
-    <div className="mt-10 text-center">
-      <p className="text-sm text-slate-500 m-0">
-        Contact me at{" "}
-        <a
-          href="mailto:alexaramachandran@gmail.com"
-          className="text-violet-600 dark:text-violet-400 hover:underline no-underline"
-        >
-          alexaramachandran@gmail.com
-        </a>{" "}
-        for inquiries
-      </p>
-    </div>
-  </div>
+    <p className="mt-16 text-base text-muted m-0">
+      to ask about any of these, write to{" "}
+      <a href="mailto:alexaramachandran@gmail.com">alexaramachandran@gmail.com</a>.
+    </p>
+  </main>
 );

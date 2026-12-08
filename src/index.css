@@ -3,33 +3,34 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  :root {
+    --paper: 245 242 234;
+    --ink: 29 27 23;
+    --muted: 107 102 92;
+    --rule: 217 211 198;
+    --accent: 168 72 31;
+  }
+
+  .dark {
+    --paper: 21 20 15;
+    --ink: 236 231 220;
+    --muted: 149 142 128;
+    --rule: 52 49 42;
+    --accent: 224 122 74;
   }
 
   body {
-    @apply m-0 pt-16 antialiased bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100;
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    @apply m-0 antialiased bg-paper text-ink font-serif;
+    font-size: 19px;
+    line-height: 1.55;
   }
 
   ::selection {
-    @apply bg-violet-200 dark:bg-violet-900/60 text-violet-900 dark:text-violet-100;
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    @apply bg-transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+    @apply bg-ink text-paper;
   }
 
   a {
-    @apply text-slate-900 dark:text-slate-100 transition-colors duration-200;
+    @apply text-ink underline decoration-rule underline-offset-[3px] hover:decoration-accent hover:text-accent;
   }
 }
 
@@ -48,5 +49,6 @@
 [class*="captions_title"],
 [class*="captions_description"] {
   text-transform: lowercase !important;
-  font-family: "Inter", system-ui, sans-serif !important;
+  font-family: "Newsreader", Georgia, serif !important;
+  font-style: italic;
 }
