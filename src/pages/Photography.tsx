@@ -231,19 +231,18 @@ const COLLECTIONS = [
 export const Photography = () => (
   <main className="max-w-3xl mx-auto px-6 pt-12 pb-24">
     <p className="m-0 mb-12 text-xl leading-relaxed">
-      photographs, mostly of new york. the full archive lives on{" "}
+      see more on my{" "}
       <a
         href="https://www.flickr.com/gp/133825690@N04/o1V00164Tp"
         target="_blank"
         rel="noreferrer"
       >
-        flickr
+        flickr page!
       </a>
-      .
     </p>
 
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-      {COLLECTIONS.map(({ to, label, cover, count }) => (
+      {COLLECTIONS.map(({ to, label, cover }) => (
         <Link key={to} to={to} className="no-underline group">
           <img
             src={cover}
@@ -252,7 +251,6 @@ export const Photography = () => (
           />
           <p className="m-0 mt-2 flex items-baseline justify-between">
             <span className="italic group-hover:text-accent">{label}</span>
-            <span className="font-mono text-xs text-muted">{count}</span>
           </p>
         </Link>
       ))}
@@ -260,7 +258,10 @@ export const Photography = () => (
 
     <p className="mt-16 text-base text-muted m-0">
       to ask about any of these, write to{" "}
-      <a href="mailto:alexaramachandran@gmail.com">alexaramachandran@gmail.com</a>.
+      <a href="mailto:alexaramachandran@gmail.com">
+        alexaramachandran@gmail.com
+      </a>
+      .
     </p>
   </main>
 );

@@ -2,15 +2,27 @@ import workExperienceData from "../data/workExperience.json";
 import classes from "../data/classes.json";
 
 const MONTHS: Record<string, string> = {
-  January: "jan", February: "feb", March: "mar", April: "apr", May: "may",
-  June: "jun", July: "jul", August: "aug", September: "sep", October: "oct",
-  November: "nov", December: "dec",
+  January: "jan",
+  February: "feb",
+  March: "mar",
+  April: "apr",
+  May: "may",
+  June: "jun",
+  July: "jul",
+  August: "aug",
+  September: "sep",
+  October: "oct",
+  November: "nov",
+  December: "dec",
 };
 
 // "November 2026 - Present" -> "nov 2026 – now"
 const formatDate = (date: string) =>
   date
-    .replace(/\b[A-Z][a-z]+\b/g, (m) => MONTHS[m] ?? (m === "Present" ? "now" : m))
+    .replace(
+      /\b[A-Z][a-z]+\b/g,
+      (m) => MONTHS[m] ?? (m === "Present" ? "now" : m),
+    )
     .replace(" - ", " – ");
 
 export const SectionHeading = ({ children }: { children: React.ReactNode }) => (
@@ -39,7 +51,7 @@ const Row = ({ name, date, role, team, description }: Company) => {
       <div>
         <p className="m-0">
           <span className="font-medium">{name}</span>
-          <span className="text-muted"> · {role}</span>
+          <span className="text-muted"> -- {role}</span>
         </p>
         {team && <p className="m-0 text-muted text-base">{team}</p>}
         {notes.map((n) => (
@@ -71,18 +83,35 @@ export const Experience = () => (
     <div>
       <SectionHeading>school</SectionHeading>
       <div className="grid sm:grid-cols-[9.5rem_1fr] gap-x-8 gap-y-1">
-        <span className="font-mono text-xs text-muted pt-1.5">class of 2022</span>
+        <span className="font-mono text-xs text-muted pt-1.5">
+          class of 2022
+        </span>
         <div>
           <p className="m-0">
             <span className="font-medium">Stanford University</span>
             <span className="text-muted">
               {" "}
-              · B.S. Symbolic Systems, Human-Centered AI
+              -- B.S. Symbolic Systems, Human-Centered AI
             </span>
           </p>
-          <p className="m-0 mt-3 text-base text-muted">
-            Coursework: {classes.join("; ")}.
-          </p>
+          <ul className="list-none p-0 m-0 mt-4 flex flex-col gap-1.5">
+            {classes.map((course) => {
+              const splitAt = course.indexOf(": ");
+              const code = (
+                splitAt === -1 ? course : course.slice(0, splitAt)
+              ).toLowerCase();
+              const title = splitAt === -1 ? "" : course.slice(splitAt + 2);
+              return (
+                <li
+                  key={course}
+                  className="grid grid-cols-[6.5rem_1fr] gap-x-3 items-baseline"
+                >
+                  <span className="font-mono text-xs text-muted">{code}</span>
+                  <span className="text-base leading-snug">{title}</span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </div>

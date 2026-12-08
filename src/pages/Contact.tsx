@@ -9,11 +9,11 @@ const links = [
 
 export const Contact = () => (
   <div>
-    <SectionHeading>elsewhere</SectionHeading>
+    <SectionHeading>find me elsewhere:</SectionHeading>
     <p className="m-0">
       {links.map(({ label, href }, i) => (
         <span key={label}>
-          {i > 0 && <span className="text-muted"> · </span>}
+          {i > 0 && <span className="text-muted"> | </span>}
           <a
             href={href}
             {...(href.startsWith("mailto")

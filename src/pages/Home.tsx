@@ -14,17 +14,28 @@ export const Home = (): JSX.Element => (
     <section className="pt-12 pb-20 grid sm:grid-cols-[1fr_11rem] gap-10 items-start">
       <div className="text-xl leading-relaxed">
         <p className="m-0">
-          i'm alexa. i'm a software engineer at Edison Scientific, building the
-          AI platform for scientific R&amp;D. before that: Bubble, Storyboarder,
-          Block Party, Apple.
+          i'm alexa. i'm a member of technical staff at{" "}
+          <a
+            href="https://edisonscientific.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            edison scientific
+          </a>
+          , building the AI platform for scientific R&amp;D.
         </p>
         <p className="m-0 mt-5">
           i studied{" "}
-          <a href="https://symsys.stanford.edu/" target="_blank" rel="noreferrer">
+          <a
+            href="https://symsys.stanford.edu/"
+            target="_blank"
+            rel="noreferrer"
+          >
             symbolic systems
           </a>{" "}
-          at Stanford, and i take <Link to="/photos">photographs</Link> on
-          film and digital.
+          at stanford. in my free time, i enjoy{" "}
+          <Link to="/photos">photography</Link>, cooking, and spending time with
+          my dog & cat.
         </p>
       </div>
       <img
@@ -46,8 +57,14 @@ export const Home = (): JSX.Element => (
         <div className="grid grid-cols-3 gap-3">
           {SELECTED_PHOTOS.map(({ src, caption }) => (
             <figure key={src} className="m-0">
-              <img src={src} alt={caption} className="w-full aspect-[3/2] object-cover block" />
-              <figcaption className="mt-1.5 text-sm italic text-muted">{caption}</figcaption>
+              <img
+                src={src}
+                alt={caption}
+                className="w-full aspect-[3/2] object-cover block"
+              />
+              <figcaption className="mt-1.5 text-sm italic text-muted">
+                {caption}
+              </figcaption>
             </figure>
           ))}
         </div>

@@ -6,28 +6,25 @@
       "date": "November 2026 - Present",
       "role": "Member of Technical Staff",
       "description": [
-        "Building the AI platform for scientific R&D. Product Engineering & Agents",
-        "Skills: AI Agent Orchestration"
+        "Building the AI platform for scientific R&D. Product Engineering & Agents"
       ]
     },
     {
       "name": "Bubble",
       "photo": "../images/bubble.png",
-      "date": "February 2026 - November 2026",
+      "date": "February - November 2026",
       "role": "Software Engineer, AI",
       "description": [
-        "Building AI to streamline web and mobile app creation on Bubble's no-code platform",
-        "Skills: LangChain, AI Agents"
+        "Built AI to streamline web and mobile app creation on Bubble's no-code platform"
       ]
     },
     {
-      "name": "Storyboarder",
+      "name": "Sumugi (formerly Storyboarder)",
       "photo": "../images/storyboarder.png",
       "date": "October 2023 - December 2025",
       "role": "Founding Software Engineer",
       "description": [
-        "Creating platform for storytelling through comics ",
-        "Skills: three.js, React, Prisma, Typescript"
+        "Created a platform for storytelling through comics"
       ]
     },
     {
@@ -36,8 +33,7 @@
       "date": "April - August 2023",
       "role": "Software Engineer",
       "description": [
-        "Developed Chrome extension to monitor and update privacy settings across Facebook, Twitter, and Venmo",
-        "Used React for front-end and JavaScript for background browser automation scripting and page interaction"
+        "Built a Chrome extension that audits and fixes privacy settings across Facebook, Twitter, and Venmo"
       ]
     },
     {
@@ -48,8 +44,7 @@
       "role": "Software Engineering Intern",
       "team": "AI/ML Engineering Documentation @ Siri",
       "description": [
-        "Created foundational system to detect and report outdated internal documents.",
-        "Utilized Gradle to manage projects in Gitbook and Jekyll"
+        "Built a system to detect and flag outdated internal docs for Siri's AI/ML team"
       ]
     },
     {
@@ -59,9 +54,7 @@
       "role": "Microsoft Explore Intern",
       "team": "XBOX Reliability Engineering and Operations Team",
       "description": [
-        "Developed an internal chatbot for company use to retrieve Business Information on Xbox Titles",
-        "Trained bot with LUIS NLP service and deployed bot live into Azure to be integrated with Microsoft Teams and XboxData Portal",
-        "Acted as both Software Engineer and Program Manager for project"
+        "Built and shipped an internal chatbot for Xbox business data, integrated with Teams"
       ]
     }
   ]
