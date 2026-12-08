@@ -1,9 +1,19 @@
 {
   "companies": [
     {
+      "name": "Edison Scientific",
+      "photo": "../images/edison.png",
+      "date": "November 2026 - Present",
+      "role": "Member of Technical Staff",
+      "description": [
+        "Building the AI platform for scientific R&D. Product Engineering & Agents",
+        "Skills: AI Agent Orchestration"
+      ]
+    },
+    {
       "name": "Bubble",
       "photo": "../images/bubble.png",
-      "date": "February 2026 - Present",
+      "date": "February 2026 - November 2026",
       "role": "Software Engineer, AI",
       "description": [
         "Building AI to streamline web and mobile app creation on Bubble's no-code platform",
